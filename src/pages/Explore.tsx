@@ -1,8 +1,11 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Calendar, Users, ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Explore = () => {
+  const navigate = useNavigate();
   // Mock gallery images - will be populated from admin later
   const galleryImages = [
     {
@@ -91,6 +94,18 @@ const Explore = () => {
 
   return (
     <div className="min-h-screen">
+      {/* Back Button */}
+      <div className="absolute top-6 left-6 z-20">
+        <Button 
+          variant="ghost" 
+          onClick={() => navigate(-1)}
+          className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm"
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back
+        </Button>
+      </div>
+
       {/* Hero Section */}
       <section className="py-20 px-6 bg-gradient-to-r from-primary via-primary-glow to-primary">
         <div className="max-w-6xl mx-auto text-center text-white">

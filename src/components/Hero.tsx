@@ -36,7 +36,12 @@ const Hero = () => {
             >
               Explore More
             </Button>
-            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-hover transition-smooth">
+            <Button 
+              size="lg" 
+              variant="secondary" 
+              className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-hover transition-smooth"
+              onClick={() => navigate('/login')}
+            >
               Login
             </Button>
           </div>
