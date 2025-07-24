@@ -80,23 +80,21 @@ const UpcomingEvents = () => {
               className="overflow-hidden hover:shadow-hover transition-smooth bg-gradient-card border-0 animate-slide-in group"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div 
-                className="h-48 bg-cover bg-center relative"
-                style={{ backgroundImage: `url(${event.image})` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
-                <div className="absolute top-4 right-4">
+              <div className="p-6 border-b">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-primary">
+                        {new Date(event.date).getDate()}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {new Date(event.date).toLocaleDateString('en-US', { month: 'short' })}
+                      </div>
+                    </div>
+                  </div>
                   <Badge variant={getCategoryColor(event.category)} className="shadow-sm">
                     {event.category}
                   </Badge>
-                </div>
-                <div className="absolute bottom-4 left-4 text-white">
-                  <div className="text-2xl font-bold">
-                    {new Date(event.date).getDate()}
-                  </div>
-                  <div className="text-sm opacity-90">
-                    {new Date(event.date).toLocaleDateString('en-US', { month: 'short' })}
-                  </div>
                 </div>
               </div>
               
@@ -124,10 +122,6 @@ const UpcomingEvents = () => {
                   </div>
                 </div>
                 
-                <Button className="w-full bg-gradient-hero hover:opacity-90 transition-smooth">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Add to Calendar
-                </Button>
               </div>
             </Card>
           ))}

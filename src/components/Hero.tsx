@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/school-hero.jpg";
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -25,11 +28,16 @@ const Hero = () => {
             Empowering minds, building futures. Join our community of learners where academic excellence meets personal growth.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-hover transition-smooth">
-              Explore Programs
+            <Button 
+              size="lg" 
+              variant="secondary" 
+              className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-hover transition-smooth"
+              onClick={() => navigate('/explore')}
+            >
+              Explore More
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold transition-smooth">
-              Schedule Visit
+            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-hover transition-smooth">
+              Login
             </Button>
           </div>
         </div>
