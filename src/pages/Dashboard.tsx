@@ -159,6 +159,165 @@ const Dashboard = () => {
             </Button>
           </div>
         </div>
+
+        {/* School Management Messages */}
+        <div className="mt-8">
+          <h2 className="text-xl font-semibold text-primary mb-4">School Announcements</h2>
+          <div className="space-y-4">
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <Badge variant="default" className="text-xs">
+                    Important
+                  </Badge>
+                  <span className="text-sm text-muted-foreground">Dec 20, 2024</span>
+                </div>
+                <CardTitle className="text-lg">Winter Vacation Notice</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Dear Students, Winter vacation will begin from December 25th, 2024 and classes will resume on January 8th, 2025. Please complete all pending assignments before the vacation.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <Badge variant="secondary" className="text-xs">
+                    General
+                  </Badge>
+                  <span className="text-sm text-muted-foreground">Dec 18, 2024</span>
+                </div>
+                <CardTitle className="text-lg">Annual Sports Day</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Annual Sports Day will be held on January 15th, 2025. All students are encouraged to participate. Registration forms are available at the sports office.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <Badge variant="outline" className="text-xs">
+                    Reminder
+                  </Badge>
+                  <span className="text-sm text-muted-foreground">Dec 15, 2024</span>
+                </div>
+                <CardTitle className="text-lg">Parent-Teacher Meeting</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Monthly parent-teacher meeting is scheduled for December 22nd, 2024 from 10:00 AM to 12:00 PM. Parents are requested to attend.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Rules and Regulations */}
+        <div className="mt-8 mb-8">
+          <h2 className="text-xl font-semibold text-primary mb-4">Rules & Regulations</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Monday Inspection
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Every Monday, grooming inspection will be conducted. Students must have clean, trimmed nails and properly styled hair according to school guidelines.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  Uniform Policy
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Proper school uniform is mandatory daily. Students out of uniform will not be allowed in classrooms. PE uniform required for sports periods.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Assignment Rules
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  All assignments must be submitted on time. Late submissions will result in grade penalties. Handwriting should be neat and legible.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Attendance Policy
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Minimum 75% attendance is required. Students with lower attendance may not be allowed to appear for exams. Medical certificates required for sick leave.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L12 12m6.364 6.364L12 12m-6.364-6.364L12 12" />
+                  </svg>
+                  Mobile Phone Policy
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Mobile phones are strictly prohibited during school hours. Devices will be confiscated if found and returned only to parents.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-hover">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  Behavior Guidelines
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Respectful behavior towards teachers and peers is expected. Bullying, inappropriate language, or disruptive behavior will result in disciplinary action.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
