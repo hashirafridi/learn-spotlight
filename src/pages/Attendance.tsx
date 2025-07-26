@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Navbar from "@/components/Navbar";
-import { Plus, Calendar, FileText, Clock } from "lucide-react";
+import AddAssignmentDialog from "@/components/AddAssignmentDialog";
+import { Calendar, FileText, Clock } from "lucide-react";
 
 interface Assignment {
   id: string;
@@ -67,10 +67,15 @@ const classes = ["All Classes", "Grade 10-A", "Grade 10-B", "Grade 11-A", "Grade
 
 const Attendance = () => {
   const [selectedClass, setSelectedClass] = useState("All Classes");
+  const [assignments, setAssignments] = useState<Assignment[]>(mockAssignments);
   
   const filteredAssignments = selectedClass === "All Classes" 
-    ? mockAssignments 
-    : mockAssignments.filter(assignment => assignment.class === selectedClass);
+    ? assignments 
+    : assignments.filter(assignment => assignment.class === selectedClass);
+
+  const handleAddAssignment = (newAssignment: Assignment) => {
+    setAssignments(prev => [...prev, newAssignment]);
+  };
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -114,10 +119,7 @@ const Attendance = () => {
               </SelectContent>
             </Select>
             
-            <Button className="bg-primary hover:bg-primary/90 shadow-elegant">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Assignment
-            </Button>
+            <AddAssignmentDialog onAddAssignment={handleAddAssignment} />
           </div>
         </div>
 
