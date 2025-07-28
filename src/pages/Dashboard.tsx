@@ -160,6 +160,22 @@ const Dashboard = () => {
           </div>
         </div>
 
+        {/* Additional Quick Actions for Academic Features */}
+        <div className="mt-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Button 
+              variant="outline" 
+              className="h-20 flex-col gap-2"
+              onClick={() => navigate('/assignments')}
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Assignments
+            </Button>
+          </div>
+        </div>
+
         {/* School Management Messages */}
         <div className="mt-8">
           <h2 className="text-xl font-semibold text-primary mb-4">School Announcements</h2>
