@@ -1,223 +1,287 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar, Users, Check, X, Clock, Save } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import AddAssignmentDialog from "@/components/AddAssignmentDialog";
-import { Calendar, FileText, Clock } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
-interface Assignment {
-  id: string;
-  title: string;
-  description: string;
-  dueDate: string;
-  class: string;
-  subject: string;
-  createdDate: string;
-}
-
-const mockAssignments: Assignment[] = [
-  {
-    id: "1",
-    title: "Mathematics Problem Set",
-    description: "Complete exercises 1-15 from Chapter 5: Quadratic Equations",
-    dueDate: "2024-02-15",
-    class: "Grade 10-A",
-    subject: "Mathematics",
-    createdDate: "2024-02-01"
-  },
-  {
-    id: "2",
-    title: "English Essay Writing",
-    description: "Write a 500-word essay on 'The Impact of Technology on Society'",
-    dueDate: "2024-02-20",
-    class: "Grade 10-A",
-    subject: "English",
-    createdDate: "2024-02-02"
-  },
-  {
-    id: "3",
-    title: "Science Lab Report",
-    description: "Submit lab report on Chemical Reactions experiment conducted last week",
-    dueDate: "2024-02-12",
-    class: "Grade 10-B",
-    subject: "Chemistry",
-    createdDate: "2024-01-30"
-  },
-  {
-    id: "4",
-    title: "History Research Project",
-    description: "Research and present on World War II timeline and key events",
-    dueDate: "2024-02-25",
-    class: "Grade 10-B",
-    subject: "History",
-    createdDate: "2024-02-03"
-  },
-  {
-    id: "5",
-    title: "Physics Calculations",
-    description: "Solve problems related to Motion and Force from Chapter 3",
-    dueDate: "2024-02-18",
-    class: "Grade 11-A",
-    subject: "Physics",
-    createdDate: "2024-02-01"
-  }
+// Mock data for classes and students
+const mockClasses = [
+  { id: "1", name: "Grade 10A", subject: "Mathematics", totalStudents: 25 },
+  { id: "2", name: "Grade 10B", subject: "Mathematics", totalStudents: 23 },
+  { id: "3", name: "Grade 9A", subject: "Science", totalStudents: 28 },
+  { id: "4", name: "Grade 9B", subject: "Science", totalStudents: 26 },
 ];
 
-const classes = ["All Classes", "Grade 10-A", "Grade 10-B", "Grade 11-A", "Grade 11-B", "Grade 12-A"];
+const mockStudents = [
+  { id: "1", name: "Alex Johnson", rollNumber: "001", classId: "1" },
+  { id: "2", name: "Sarah Williams", rollNumber: "002", classId: "1" },
+  { id: "3", name: "Michael Brown", rollNumber: "003", classId: "1" },
+  { id: "4", name: "Emma Davis", rollNumber: "004", classId: "1" },
+  { id: "5", name: "James Wilson", rollNumber: "005", classId: "1" },
+  { id: "6", name: "Olivia Miller", rollNumber: "006", classId: "1" },
+  { id: "7", name: "William Garcia", rollNumber: "007", classId: "1" },
+  { id: "8", name: "Sophia Rodriguez", rollNumber: "008", classId: "1" },
+  { id: "9", name: "Benjamin Martinez", rollNumber: "009", classId: "1" },
+  { id: "10", name: "Isabella Anderson", rollNumber: "010", classId: "1" },
+  { id: "11", name: "Lucas Thompson", rollNumber: "011", classId: "2" },
+  { id: "12", name: "Mia White", rollNumber: "012", classId: "2" },
+  { id: "13", name: "Mason Harris", rollNumber: "013", classId: "2" },
+  { id: "14", name: "Charlotte Clark", rollNumber: "014", classId: "2" },
+  { id: "15", name: "Ethan Lewis", rollNumber: "015", classId: "2" },
+];
 
-const Attendance = () => {
-  const [selectedClass, setSelectedClass] = useState("All Classes");
-  const [assignments, setAssignments] = useState<Assignment[]>(mockAssignments);
-  
-  const filteredAssignments = selectedClass === "All Classes" 
-    ? assignments 
-    : assignments.filter(assignment => assignment.class === selectedClass);
+type AttendanceStatus = "present" | "absent" | "late";
 
-  const handleAddAssignment = (newAssignment: Assignment) => {
-    setAssignments(prev => [...prev, newAssignment]);
+interface AttendanceRecord {
+  studentId: string;
+  status: AttendanceStatus;
+}
+
+export default function Attendance() {
+  const [selectedClass, setSelectedClass] = useState<string>("");
+  const [attendanceData, setAttendanceData] = useState<AttendanceRecord[]>([]);
+  const { toast } = useToast();
+
+  const currentDate = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  const selectedClassData = mockClasses.find(cls => cls.id === selectedClass);
+  const studentsInClass = mockStudents.filter(student => student.classId === selectedClass);
+
+  const getAttendanceStatus = (studentId: string): AttendanceStatus | null => {
+    const record = attendanceData.find(record => record.studentId === studentId);
+    return record?.status || null;
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+  const markAttendance = (studentId: string, status: AttendanceStatus) => {
+    setAttendanceData(prev => {
+      const existing = prev.findIndex(record => record.studentId === studentId);
+      if (existing >= 0) {
+        const updated = [...prev];
+        updated[existing] = { studentId, status };
+        return updated;
+      }
+      return [...prev, { studentId, status }];
     });
   };
 
-  const getDaysUntilDue = (dueDate: string) => {
-    const today = new Date();
-    const due = new Date(dueDate);
-    const diffTime = due.getTime() - today.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays;
+  const saveAttendance = () => {
+    if (!selectedClass) {
+      toast({
+        title: "Error",
+        description: "Please select a class first.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (attendanceData.length === 0) {
+      toast({
+        title: "Error", 
+        description: "Please mark attendance for at least one student.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Here you would typically save to a backend
+    toast({
+      title: "Success",
+      description: `Attendance saved for ${selectedClassData?.name} on ${currentDate}`,
+    });
+  };
+
+  const getStatusIcon = (status: AttendanceStatus) => {
+    switch (status) {
+      case "present":
+        return <Check className="h-4 w-4" />;
+      case "absent":
+        return <X className="h-4 w-4" />;
+      case "late":
+        return <Clock className="h-4 w-4" />;
+    }
+  };
+
+  const getStatusColor = (status: AttendanceStatus) => {
+    switch (status) {
+      case "present":
+        return "bg-green-500 hover:bg-green-600 text-white";
+      case "absent":
+        return "bg-red-500 hover:bg-red-600 text-white";
+      case "late":
+        return "bg-yellow-500 hover:bg-yellow-600 text-white";
+    }
+  };
+
+  const attendanceStats = {
+    present: attendanceData.filter(r => r.status === "present").length,
+    absent: attendanceData.filter(r => r.status === "absent").length,
+    late: attendanceData.filter(r => r.status === "late").length,
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-background to-muted/30">
       <Navbar />
       
-      <div className="container mx-auto px-4 py-8">
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+      <div className="container mx-auto p-6 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Assignments</h1>
-            <p className="text-muted-foreground">Manage and track class assignments</p>
+            <h1 className="text-3xl font-bold text-primary">Student Attendance</h1>
+            <p className="text-muted-foreground mt-1">Mark attendance for your classes</p>
           </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Calendar className="h-4 w-4" />
+            {currentDate}
+          </div>
+        </div>
+
+        {/* Class Selection */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              Select Class
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
             <Select value={selectedClass} onValueChange={setSelectedClass}>
-              <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Select a class" />
+              <SelectTrigger className="w-full md:w-96">
+                <SelectValue placeholder="Choose a class..." />
               </SelectTrigger>
               <SelectContent>
-                {classes.map((className) => (
-                  <SelectItem key={className} value={className}>
-                    {className}
+                {mockClasses.map((cls) => (
+                  <SelectItem key={cls.id} value={cls.id}>
+                    {cls.name} - {cls.subject} ({cls.totalStudents} students)
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            
-            <AddAssignmentDialog onAddAssignment={handleAddAssignment} />
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        {/* Assignments Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredAssignments.map((assignment) => {
-            const daysUntilDue = getDaysUntilDue(assignment.dueDate);
-            const isOverdue = daysUntilDue < 0;
-            const isUrgent = daysUntilDue <= 3 && daysUntilDue >= 0;
-            
-            return (
-              <Card 
-                key={assignment.id} 
-                className="hover:shadow-hover transition-all duration-300 bg-gradient-card border-border/50"
-              >
-                <CardHeader className="pb-3">
-                  <div className="flex justify-between items-start mb-2">
-                    <CardTitle className="text-lg font-semibold text-primary leading-tight">
-                      {assignment.title}
-                    </CardTitle>
-                    <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      isOverdue 
-                        ? 'bg-destructive/20 text-destructive' 
-                        : isUrgent 
-                        ? 'bg-warning/20 text-warning' 
-                        : 'bg-success/20 text-success'
-                    }`}>
-                      {isOverdue ? 'Overdue' : isUrgent ? 'Due Soon' : 'Active'}
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-4 text-sm">
-                    <span className="flex items-center text-primary font-medium">
-                      <FileText className="w-4 h-4 mr-1" />
-                      {assignment.subject}
-                    </span>
-                    <span className="flex items-center text-primary-light">
-                      <Calendar className="w-4 h-4 mr-1" />
-                      {assignment.class}
-                    </span>
-                  </div>
-                </CardHeader>
-                
-                <CardContent className="pt-0">
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                    {assignment.description}
-                  </p>
-                  
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Due Date:</span>
-                      <span className="font-medium text-primary">
-                        {formatDate(assignment.dueDate)}
-                      </span>
-                    </div>
-                    
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Created:</span>
-                      <span className="text-muted-foreground">
-                        {formatDate(assignment.createdDate)}
-                      </span>
-                    </div>
-                    
-                    <div className="flex items-center gap-1 text-xs pt-2 border-t border-border/50">
-                      <Clock className="w-3 h-3" />
-                      <span className={`font-medium ${
-                        isOverdue ? 'text-destructive' : isUrgent ? 'text-warning' : 'text-muted-foreground'
-                      }`}>
-                        {isOverdue 
-                          ? `${Math.abs(daysUntilDue)} days overdue` 
-                          : daysUntilDue === 0 
-                          ? 'Due today' 
-                          : `${daysUntilDue} days remaining`
-                        }
-                      </span>
-                    </div>
+        {selectedClass && (
+          <>
+            {/* Attendance Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-primary">{studentsInClass.length}</div>
+                    <div className="text-sm text-muted-foreground">Total Students</div>
                   </div>
                 </CardContent>
               </Card>
-            );
-          })}
-        </div>
+              
+              <Card>
+                <CardContent className="p-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-green-600">{attendanceStats.present}</div>
+                    <div className="text-sm text-muted-foreground">Present</div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-red-600">{attendanceStats.absent}</div>
+                    <div className="text-sm text-muted-foreground">Absent</div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-yellow-600">{attendanceStats.late}</div>
+                    <div className="text-sm text-muted-foreground">Late</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
-        {filteredAssignments.length === 0 && (
-          <div className="text-center py-12">
-            <FileText className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">No assignments found</h3>
-            <p className="text-muted-foreground">
-              {selectedClass === "All Classes" 
-                ? "No assignments have been created yet." 
-                : `No assignments found for ${selectedClass}.`
-              }
-            </p>
-          </div>
+            {/* Student List */}
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between">
+                <CardTitle>Student Attendance - {selectedClassData?.name}</CardTitle>
+                <Button onClick={saveAttendance} className="flex items-center gap-2">
+                  <Save className="h-4 w-4" />
+                  Save Attendance
+                </Button>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {studentsInClass.map((student) => {
+                    const currentStatus = getAttendanceStatus(student.id);
+                    
+                    return (
+                      <div 
+                        key={student.id} 
+                        className="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow"
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-semibold">
+                            {student.rollNumber}
+                          </div>
+                          <div>
+                            <div className="font-medium">{student.name}</div>
+                            <div className="text-sm text-muted-foreground">Roll No: {student.rollNumber}</div>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-2">
+                          {currentStatus && (
+                            <Badge variant="secondary" className="mr-2">
+                              {getStatusIcon(currentStatus)}
+                              <span className="ml-1 capitalize">{currentStatus}</span>
+                            </Badge>
+                          )}
+                          
+                          <Button
+                            size="sm"
+                            variant={currentStatus === "present" ? "default" : "outline"}
+                            className={currentStatus === "present" ? getStatusColor("present") : ""}
+                            onClick={() => markAttendance(student.id, "present")}
+                          >
+                            <Check className="h-4 w-4" />
+                          </Button>
+                          
+                          <Button
+                            size="sm"
+                            variant={currentStatus === "late" ? "default" : "outline"}
+                            className={currentStatus === "late" ? getStatusColor("late") : ""}
+                            onClick={() => markAttendance(student.id, "late")}
+                          >
+                            <Clock className="h-4 w-4" />
+                          </Button>
+                          
+                          <Button
+                            size="sm"
+                            variant={currentStatus === "absent" ? "default" : "outline"}
+                            className={currentStatus === "absent" ? getStatusColor("absent") : ""}
+                            onClick={() => markAttendance(student.id, "absent")}
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          </>
         )}
       </div>
     </div>
   );
-};
-
-export default Attendance;
+}
