@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar, Users, Check, X, Clock, Save } from "lucide-react";
+import { Calendar, Users, Check, X, UserMinus, Save } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { useToast } from "@/hooks/use-toast";
 
@@ -33,7 +32,7 @@ const mockStudents = [
   { id: "15", name: "Ethan Lewis", rollNumber: "015", classId: "2" },
 ];
 
-type AttendanceStatus = "present" | "absent" | "late";
+type AttendanceStatus = "present" | "absent" | "leave";
 
 interface AttendanceRecord {
   studentId: string;
@@ -41,7 +40,6 @@ interface AttendanceRecord {
 }
 
 export default function Attendance() {
-  const [selectedClass, setSelectedClass] = useState<string>("");
   const [attendanceData, setAttendanceData] = useState<AttendanceRecord[]>([]);
   const { toast } = useToast();
 
@@ -52,6 +50,8 @@ export default function Attendance() {
     day: "numeric",
   });
 
+  // Pre-selected class (Grade 10A)
+  const selectedClass = "1";
   const selectedClassData = mockClasses.find(cls => cls.id === selectedClass);
   const studentsInClass = mockStudents.filter(student => student.classId === selectedClass);
 
@@ -73,15 +73,6 @@ export default function Attendance() {
   };
 
   const saveAttendance = () => {
-    if (!selectedClass) {
-      toast({
-        title: "Error",
-        description: "Please select a class first.",
-        variant: "destructive",
-      });
-      return;
-    }
-
     if (attendanceData.length === 0) {
       toast({
         title: "Error", 
@@ -104,8 +95,8 @@ export default function Attendance() {
         return <Check className="h-4 w-4" />;
       case "absent":
         return <X className="h-4 w-4" />;
-      case "late":
-        return <Clock className="h-4 w-4" />;
+      case "leave":
+        return <UserMinus className="h-4 w-4" />;
     }
   };
 
@@ -115,15 +106,15 @@ export default function Attendance() {
         return "bg-green-500 hover:bg-green-600 text-white";
       case "absent":
         return "bg-red-500 hover:bg-red-600 text-white";
-      case "late":
-        return "bg-yellow-500 hover:bg-yellow-600 text-white";
+      case "leave":
+        return "bg-blue-500 hover:bg-blue-600 text-white";
     }
   };
 
   const attendanceStats = {
     present: attendanceData.filter(r => r.status === "present").length,
     absent: attendanceData.filter(r => r.status === "absent").length,
-    late: attendanceData.filter(r => r.status === "late").length,
+    leave: attendanceData.filter(r => r.status === "leave").length,
   };
 
   return (
@@ -144,143 +135,130 @@ export default function Attendance() {
           </div>
         </div>
 
-        {/* Class Selection */}
+        {/* Class Info */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />
-              Select Class
+              {selectedClassData?.name} - {selectedClassData?.subject}
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <Select value={selectedClass} onValueChange={setSelectedClass}>
-              <SelectTrigger className="w-full md:w-96">
-                <SelectValue placeholder="Choose a class..." />
-              </SelectTrigger>
-              <SelectContent>
-                {mockClasses.map((cls) => (
-                  <SelectItem key={cls.id} value={cls.id}>
-                    {cls.name} - {cls.subject} ({cls.totalStudents} students)
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </CardContent>
         </Card>
 
-        {selectedClass && (
-          <>
-            {/* Attendance Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <Card>
-                <CardContent className="p-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">{studentsInClass.length}</div>
-                    <div className="text-sm text-muted-foreground">Total Students</div>
-                  </div>
-                </CardContent>
-              </Card>
-              
-              <Card>
-                <CardContent className="p-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">{attendanceStats.present}</div>
-                    <div className="text-sm text-muted-foreground">Present</div>
-                  </div>
-                </CardContent>
-              </Card>
-              
-              <Card>
-                <CardContent className="p-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-red-600">{attendanceStats.absent}</div>
-                    <div className="text-sm text-muted-foreground">Absent</div>
-                  </div>
-                </CardContent>
-              </Card>
-              
-              <Card>
-                <CardContent className="p-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-yellow-600">{attendanceStats.late}</div>
-                    <div className="text-sm text-muted-foreground">Late</div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+        {/* Attendance Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-primary">{studentsInClass.length}</div>
+                <div className="text-sm text-muted-foreground">Total Students</div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">{attendanceStats.present}</div>
+                <div className="text-sm text-muted-foreground">Present</div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-red-600">{attendanceStats.absent}</div>
+                <div className="text-sm text-muted-foreground">Absent</div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600">{attendanceStats.leave}</div>
+                <div className="text-sm text-muted-foreground">Leave</div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
-            {/* Student List */}
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Student Attendance - {selectedClassData?.name}</CardTitle>
-                <Button onClick={saveAttendance} className="flex items-center gap-2">
-                  <Save className="h-4 w-4" />
-                  Save Attendance
-                </Button>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {studentsInClass.map((student) => {
-                    const currentStatus = getAttendanceStatus(student.id);
-                    
-                    return (
-                      <div 
-                        key={student.id} 
-                        className="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow"
-                      >
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-semibold">
-                            {student.rollNumber}
-                          </div>
-                          <div>
-                            <div className="font-medium">{student.name}</div>
-                            <div className="text-sm text-muted-foreground">Roll No: {student.rollNumber}</div>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-2">
-                          {currentStatus && (
-                            <Badge variant="secondary" className="mr-2">
-                              {getStatusIcon(currentStatus)}
-                              <span className="ml-1 capitalize">{currentStatus}</span>
-                            </Badge>
-                          )}
-                          
-                          <Button
-                            size="sm"
-                            variant={currentStatus === "present" ? "default" : "outline"}
-                            className={currentStatus === "present" ? getStatusColor("present") : ""}
-                            onClick={() => markAttendance(student.id, "present")}
-                          >
-                            <Check className="h-4 w-4" />
-                          </Button>
-                          
-                          <Button
-                            size="sm"
-                            variant={currentStatus === "late" ? "default" : "outline"}
-                            className={currentStatus === "late" ? getStatusColor("late") : ""}
-                            onClick={() => markAttendance(student.id, "late")}
-                          >
-                            <Clock className="h-4 w-4" />
-                          </Button>
-                          
-                          <Button
-                            size="sm"
-                            variant={currentStatus === "absent" ? "default" : "outline"}
-                            className={currentStatus === "absent" ? getStatusColor("absent") : ""}
-                            onClick={() => markAttendance(student.id, "absent")}
-                          >
-                            <X className="h-4 w-4" />
-                          </Button>
-                        </div>
+        {/* Student List */}
+        <Card>
+          <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <CardTitle className="text-lg">Student Attendance - {selectedClassData?.name}</CardTitle>
+            <Button onClick={saveAttendance} className="flex items-center gap-2 w-full sm:w-auto">
+              <Save className="h-4 w-4" />
+              Save Attendance
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {studentsInClass.map((student) => {
+                const currentStatus = getAttendanceStatus(student.id);
+                
+                return (
+                  <div 
+                    key={student.id} 
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border rounded-lg hover:shadow-sm transition-shadow"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-semibold text-sm">
+                        {student.rollNumber}
                       </div>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-          </>
-        )}
+                      <div>
+                        <div className="font-medium">{student.name}</div>
+                        <div className="text-sm text-muted-foreground">Roll No: {student.rollNumber}</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      {currentStatus && (
+                        <Badge variant="secondary" className="mr-2 hidden sm:flex">
+                          {getStatusIcon(currentStatus)}
+                          <span className="ml-1 capitalize">{currentStatus}</span>
+                        </Badge>
+                      )}
+                      
+                      <div className="flex gap-1 w-full sm:w-auto">
+                        <Button
+                          size="sm"
+                          variant={currentStatus === "present" ? "default" : "outline"}
+                          className={`flex-1 sm:flex-none ${currentStatus === "present" ? getStatusColor("present") : ""}`}
+                          onClick={() => markAttendance(student.id, "present")}
+                        >
+                          <Check className="h-4 w-4" />
+                          <span className="ml-1 sm:hidden">Present</span>
+                        </Button>
+                        
+                        <Button
+                          size="sm"
+                          variant={currentStatus === "leave" ? "default" : "outline"}
+                          className={`flex-1 sm:flex-none ${currentStatus === "leave" ? getStatusColor("leave") : ""}`}
+                          onClick={() => markAttendance(student.id, "leave")}
+                        >
+                          <UserMinus className="h-4 w-4" />
+                          <span className="ml-1 sm:hidden">Leave</span>
+                        </Button>
+                        
+                        <Button
+                          size="sm"
+                          variant={currentStatus === "absent" ? "default" : "outline"}
+                          className={`flex-1 sm:flex-none ${currentStatus === "absent" ? getStatusColor("absent") : ""}`}
+                          onClick={() => markAttendance(student.id, "absent")}
+                        >
+                          <X className="h-4 w-4" />
+                          <span className="ml-1 sm:hidden">Absent</span>
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
