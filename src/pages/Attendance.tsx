@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, Users, Check, X, Clock, Save } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import Navbar from "../components/Navbar";
 import { useToast } from "@/hooks/use-toast";
 
 // Mock data for classes and students
