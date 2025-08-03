@@ -54,16 +54,18 @@ const Navbar = () => {
               <NavigationMenuItem>
                 <Button 
                   variant="ghost" 
+                  onClick={() => navigate('/results')}
                   className="flex items-center gap-2"
                 >
                   <GraduationCap className="w-4 h-4" />
-                  Academics
+                  Results & Grades
                 </Button>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
                 <Button 
                   variant="ghost" 
+                  onClick={() => navigate('/attendance')}
                   className="flex items-center gap-2"
                 >
                   <Calendar className="w-4 h-4" />
@@ -74,6 +76,7 @@ const Navbar = () => {
               <NavigationMenuItem>
                 <Button 
                   variant="ghost" 
+                  onClick={() => navigate('/assignments')}
                   className="flex items-center gap-2"
                 >
                   <FileText className="w-4 h-4" />
