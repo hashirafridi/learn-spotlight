@@ -54,6 +54,17 @@ const Navbar = () => {
               <NavigationMenuItem>
                 <Button 
                   variant="ghost" 
+                  onClick={() => navigate('/teachers')}
+                  className="flex items-center gap-2"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  Teachers
+                </Button>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <Button 
+                  variant="ghost" 
                   onClick={() => navigate('/results')}
                   className="flex items-center gap-2"
                 >
