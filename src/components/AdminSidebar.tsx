@@ -22,6 +22,7 @@ import {
 const adminItems = [
   { title: "User Creation", url: "/adminPanel/creation", icon: UserPlus },
   { title: "Manage Users", url: "/adminPanel/users", icon: Users },
+  { title: "Student Details", url: "/adminPanel/student-details", icon: Users },
   { title: "Reports", url: "/adminPanel/reports", icon: BarChart3 },
   { title: "Announcements", url: "/adminPanel/announcements", icon: FileText },
   { title: "Settings", url: "/adminPanel/settings", icon: Settings },
