@@ -97,6 +97,17 @@ const Navbar = () => {
 
               <NavigationMenuItem>
                 <Button 
+                  variant="ghost" 
+                  onClick={() => navigate('/timings')}
+                  className="flex items-center gap-2"
+                >
+                  <Calendar className="w-4 h-4" />
+                  Timings
+                </Button>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <Button 
                   variant="outline" 
                   onClick={handleLogout}
                   className="flex items-center gap-2 ml-4"
