@@ -110,27 +110,27 @@ const Syllabus = () => {
           </div>
         </div>
 
-        <div className="grid gap-6">
-          {currentSyllabus.subjects.map((subject, index) => (
-            <Card key={index} className="border border-border">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <span className="text-2xl">{subject.icon}</span>
-                  <span className="text-xl">{subject.name}</span>
-                </CardTitle>
-                <CardDescription>
-                  {subject.chapters.length} chapters to cover this academic year
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Tabs defaultValue="chapters" className="w-full">
-                  <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="chapters">All Chapters</TabsTrigger>
-                    <TabsTrigger value="mid">Mid Term</TabsTrigger>
-                    <TabsTrigger value="final">Final Term</TabsTrigger>
-                  </TabsList>
-                  
-                  <TabsContent value="chapters" className="mt-4">
+        <Tabs defaultValue="chapters" className="w-full">
+          <TabsList className="grid w-full grid-cols-3 mb-8">
+            <TabsTrigger value="chapters">All Chapters</TabsTrigger>
+            <TabsTrigger value="mid">Mid Term</TabsTrigger>
+            <TabsTrigger value="final">Final Term</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="chapters" className="mt-4">
+            <div className="grid gap-6">
+              {currentSyllabus.subjects.map((subject, index) => (
+                <Card key={index} className="border border-border">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3">
+                      <span className="text-2xl">{subject.icon}</span>
+                      <span className="text-xl">{subject.name}</span>
+                    </CardTitle>
+                    <CardDescription>
+                      {subject.chapters.length} chapters to cover this academic year
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
                     <div className="grid gap-4">
                       {subject.chapters.map((chapter, chapterIndex) => (
                         <Card key={chapterIndex} className="border border-muted">
@@ -154,16 +154,33 @@ const Syllabus = () => {
                         </Card>
                       ))}
                     </div>
-                  </TabsContent>
-                  
-                  <TabsContent value="mid" className="mt-4">
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="mid" className="mt-4">
+            <div className="flex items-center gap-2 mb-6">
+              <Target className="w-6 h-6 text-orange-500" />
+              <h2 className="text-2xl font-bold text-orange-700">Important Topics for Mid Term Exam</h2>
+            </div>
+            <div className="grid gap-6">
+              {currentSyllabus.subjects.map((subject, index) => (
+                <Card key={index} className="border border-orange-200 bg-orange-50/50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-orange-700">
+                      <span className="text-2xl">{subject.icon}</span>
+                      <span className="text-xl">{subject.name}</span>
+                    </CardTitle>
+                    <CardDescription className="text-orange-600">
+                      Focus areas for mid term examination
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
                     <div className="grid gap-4">
-                      <div className="flex items-center gap-2 mb-4">
-                        <Target className="w-5 h-5 text-orange-500" />
-                        <h3 className="text-lg font-semibold">Important Topics for Mid Term Exam</h3>
-                      </div>
                       {subject.chapters.map((chapter, chapterIndex) => (
-                        <Card key={chapterIndex} className="border border-orange-200 bg-orange-50/50">
+                        <Card key={chapterIndex} className="border border-orange-300 bg-white/50">
                           <CardHeader className="pb-3">
                             <CardTitle className="text-lg text-orange-700">
                               {chapter.name}
@@ -181,16 +198,33 @@ const Syllabus = () => {
                         </Card>
                       ))}
                     </div>
-                  </TabsContent>
-                  
-                  <TabsContent value="final" className="mt-4">
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="final" className="mt-4">
+            <div className="flex items-center gap-2 mb-6">
+              <AlertCircle className="w-6 h-6 text-red-500" />
+              <h2 className="text-2xl font-bold text-red-700">Important Topics for Final Term Exam</h2>
+            </div>
+            <div className="grid gap-6">
+              {currentSyllabus.subjects.map((subject, index) => (
+                <Card key={index} className="border border-red-200 bg-red-50/50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-red-700">
+                      <span className="text-2xl">{subject.icon}</span>
+                      <span className="text-xl">{subject.name}</span>
+                    </CardTitle>
+                    <CardDescription className="text-red-600">
+                      Focus areas for final term examination
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
                     <div className="grid gap-4">
-                      <div className="flex items-center gap-2 mb-4">
-                        <AlertCircle className="w-5 h-5 text-red-500" />
-                        <h3 className="text-lg font-semibold">Important Topics for Final Term Exam</h3>
-                      </div>
                       {subject.chapters.map((chapter, chapterIndex) => (
-                        <Card key={chapterIndex} className="border border-red-200 bg-red-50/50">
+                        <Card key={chapterIndex} className="border border-red-300 bg-white/50">
                           <CardHeader className="pb-3">
                             <CardTitle className="text-lg text-red-700">
                               {chapter.name}
@@ -208,12 +242,12 @@ const Syllabus = () => {
                         </Card>
                       ))}
                     </div>
-                  </TabsContent>
-                </Tabs>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+        </Tabs>
 
         <Card className="mt-8 border border-blue-200 bg-blue-50/50">
           <CardHeader>
