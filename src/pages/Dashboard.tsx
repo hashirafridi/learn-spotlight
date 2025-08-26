@@ -173,6 +173,14 @@ const Dashboard = () => {
               </svg>
               Assignments
             </Button>
+            <Button 
+              variant="outline" 
+              className="h-20 flex-col gap-2"
+              onClick={() => navigate('/fee-payment')}
+            >
+              <CreditCard className="w-6 h-6" />
+              Fee Payment
+            </Button>
           </div>
         </div>
 
