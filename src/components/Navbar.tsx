@@ -44,10 +44,11 @@ const Navbar = () => {
               <NavigationMenuItem>
                 <Button 
                   variant="ghost" 
+                  onClick={() => navigate('/syllabus')}
                   className="flex items-center gap-2"
                 >
                   <Book className="w-4 h-4" />
-                  Classes
+                  Syllabus
                 </Button>
               </NavigationMenuItem>
 

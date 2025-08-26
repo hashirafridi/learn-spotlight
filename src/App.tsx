@@ -12,6 +12,7 @@ import Assignments from "./pages/Assignments";
 import Results from "./pages/Results";
 import Teachers from "./pages/Teachers";
 import Timings from "./pages/Timings";
+import Syllabus from "./pages/Syllabus";
 import AdminPanel from "./pages/AdminPanel";
 import NotFound from "./pages/NotFound";
 
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/results" element={<Results />} />
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/timings" element={<Timings />} />
+          <Route path="/syllabus" element={<Syllabus />} />
           <Route path="/adminPanel/*" element={<AdminPanel />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
